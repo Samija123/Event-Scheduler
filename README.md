@@ -1,53 +1,64 @@
-# Event-scheduler
+# Event Scheduler
 
-Project Goals
+A command-line event scheduler written three times, in **Python**, **JavaScript (Node.js)** and **C#**, as a practice project in comparing the same program across languages. You add events with a start and end time, and the scheduler refuses any event that overlaps one already planned.
 
-Program Event scheduler aims to be a robust and user-friendly tool that empowers individuals and teams to effectively manage their time. 
-Key objectives are:
+![Python version in the terminal](docs/demo-python.png)
 
--Simplified Event Planning: streamline the process of scheduling and managing events.
-Conflict Prevention: eliminate scheduling conflicts through automatic detection
-Clear Schedule Visualization: provide a well-formatted and organized overview of upcoming events.
+## What it does
 
-Features:
+All three versions share the same menu:
 
--Event Creation: easily add events with customizable titles, start times, and end times.
--Conflict Detection: the scheduler automatically detects overlaps and alerts you to potential conflicts. 
--Schedule Display: view your scheduled events in a clear, sorted format (by start time).
--User-Friendly Interface: interact with the scheduler using an intuitive command-line interface.
+1. **Display events**: upcoming and completed events
+2. **Add event**: title, start, end, priority (low / medium / high) and a reminder time in minutes
+3. **Edit event**
+4. **Delete event**
+5. **Mark event as completed**: moves it from upcoming to completed
+6. **Search events**: by keyword in the title
+7. **Exit**
 
-Technologies Used
+When you add an event, the scheduler checks it against all upcoming events and rejects it if the times overlap. Events that end exactly when another starts are allowed.
 
-Python, Java Script, C#: programming languages in which the project will be availble and made.
+## Run it
 
-Functionalities
+**Python** (3.8+, no packages needed)
 
-1. Event Creation and Editing:
+```bash
+python3 EventScheduler.py
+```
 
-Users can add new events with details like title, start time, end time, and description.
-Existing events can be edited or deleted.
+**JavaScript** (Node.js 14+, no packages needed)
 
-2. Conflict Detection:
+```bash
+node EventScheduler.js
+```
 
-The scheduler automatically checks for overlapping events to prevent scheduling conflicts.
-It can suggest alternative time slots or alert the user to potential issues.
+**C#** (.NET 6+). The repo has only the source file, so create a console project around it:
 
-3. Schedule Visualization:
+```bash
+dotnet new console -o EventSchedulerCs
+cp EventScheduler.cs EventSchedulerCs/Program.cs
+cd EventSchedulerCs
+dotnet run
+```
 
-Users can view their schedule in different formats, such as daily, weekly, or monthly views.
-The scheduler can display events visually on a calendar or in a list format.
+Dates are entered as `YYYY-MM-DD HH:MM` (the C# version asks for the date once, then for start and end as `HH:mm`).
 
-4. Reminders:
+## Limitations
 
-The scheduler can send reminders before events, either through email, SMS, or in-app notifications.
-Users can customize reminder settings to suit their preferences.
+This is a small console exercise. What it does **not** do:
 
-5. Search and Filtering:
+- **No saving.** Events live in memory and are lost when you exit.
+- **Reminders are only stored.** The reminder time is saved and shown with the event, but nothing notifies you.
+- **No calendar views.** Events are shown as a plain list.
+- **Search is by title only.** There is no filtering by date or priority.
 
-Users can search for specific events based on keywords, dates, or categories.
-They can filter events by time period, priority, or other criteria.
+Differences between the versions:
 
+| | Python | JavaScript | C# |
+|---|---|---|---|
+| Edit/delete completed events | yes | no (upcoming only) | yes |
+| Conflict check when editing | yes | no | yes |
+| Events spanning several days | yes | yes | no (one date per event) |
+| Invalid input | message, except a non-numeric event number | message | can crash (e.g. a badly formatted time) |
 
-Should be considered -->
-Code Clarity:  ensure the code is well-structured, well-commented, and easy to understand.
-Error Handling: implement robust error handling mechanisms to prevent unexpected errors.
+Known quirks: in the Python and C# versions, editing an event and keeping its time is reported as a conflict with itself; in the JavaScript version, a new event that completely surrounds an existing one is not detected as a conflict.
